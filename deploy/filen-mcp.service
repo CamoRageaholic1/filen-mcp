@@ -1,0 +1,21 @@
+[Unit]
+Description=Filen MCP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=filen-mcp
+EnvironmentFile=/etc/filen-mcp/env
+ExecStart=/usr/bin/node /opt/filen-mcp/src/index.js --http
+Restart=on-failure
+RestartSec=5
+StateDirectory=filen-mcp
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

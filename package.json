@@ -1,0 +1,28 @@
+{
+  "name": "filen-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Filen encrypted cloud storage",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/index.js",
+    "login": "node src/login.js",
+    "device": "node src/devices.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "dependencies": {
+    "@filen/sdk": "^0.4.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "axios": "0.36.0"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "private": true
+}
