@@ -52,15 +52,13 @@ cat >/usr/local/bin/filen-mcp <<'EOF'
 #!/bin/bash
 set -euo pipefail
 case "${1:-}" in
-login) script=login.js ;;
-device) script=devices.js ;;
+login | device) ;;
 *) echo "Usage: filen-mcp login | device add <name> [--read-only] | device remove <name> | device list" >&2; exit 1 ;;
 esac
-shift
 set -a; . /etc/filen-mcp/env; set +a
 cd /
-runuser -u filen-mcp -- /usr/bin/node "/opt/filen-mcp/src/$script" "$@"
-if [[ $script == login.js ]]; then systemctl restart filen-mcp; fi
+runuser -u filen-mcp -- /usr/bin/node /opt/filen-mcp/src/index.js "$@"
+if [[ $1 == login ]]; then systemctl restart filen-mcp; fi
 EOF
 chmod 0755 /usr/local/bin/filen-mcp
 

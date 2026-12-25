@@ -96,7 +96,7 @@ test("refuses to serve the network without HTTPS", async () => {
 })
 
 test("device commands work from the command line", () => {
-	const run = (...a) => execFileSync(process.execPath, [path.join(entry, "devices.js"), ...a], { encoding: "utf8" })
+	const run = (...a) => execFileSync(process.execPath, [path.join(entry, "index.js"), "device", ...a], { encoding: "utf8" })
 	assert.match(run("add", "tablet", "--read-only"), /filenmcp_/)
 	assert.match(run("list"), /tablet\tread-only/)
 	run("remove", "tablet")

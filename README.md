@@ -4,17 +4,22 @@ An unofficial MCP server for [Filen](https://filen.io), built on Filen's own SDK
 
 ## Setup
 
-Needs Node 20.12 or later. Run these in this folder:
+Needs Node 20.12 or later.
 
-1. `npm install`
-2. `npm run login` asks for your email, password and, if enabled, two-factor code.
-3. `claude mcp add --scope user filen -- node "<full path to this folder>/src/index.js"`
+1. `npx filen-mcp login` asks for your email, password and, if enabled, two-factor code.
+2. `claude mcp add --scope user filen -- npx -y filen-mcp`
+
+On Windows, if the server does not start, use `cmd /c npx -y filen-mcp` as the command.
 
 For Claude Desktop, add this under `mcpServers` in `claude_desktop_config.json`:
 
 ```json
-"filen": { "command": "node", "args": ["<full path to this folder>/src/index.js"] }
+"filen": { "command": "npx", "args": ["-y", "filen-mcp"] }
 ```
+
+To run from source instead, clone the repository, run `npm install`, and replace `npx -y filen-mcp` with `node <full path>/src/index.js`.
+
+**Status:** early release. Only login and folder listing have been tried on a real Filen account; everything else is tested against a stand-in. Try it on files you have backups of. The network installer below has not been run on a real machine yet.
 
 ## Share one server between your machines
 

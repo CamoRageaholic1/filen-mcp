@@ -1,4 +1,4 @@
-// Saved login: created by `npm run login`, read by the server.
+// Saved login: created by `filen-mcp login`, read by the server.
 // The file holds the API key and decryption keys, never the account password.
 import { execFileSync } from "node:child_process"
 import { createRequire } from "node:module"
@@ -47,13 +47,13 @@ export function loadSession() {
 	try {
 		raw = fs.readFileSync(sessionPath(), "utf8").trim()
 	} catch (e) {
-		if (e.code === "ENOENT") throw new Error("Not logged in to Filen. The user needs to run `npm run login` in the filen-mcp folder.")
+		if (e.code === "ENOENT") throw new Error("Not logged in to Filen. The user needs to run `npx filen-mcp login` in a terminal.")
 		throw e
 	}
 	try {
 		return JSON.parse(Buffer.from(process.platform === "win32" ? dpapi("Unprotect", raw) : raw, "base64").toString("utf8"))
 	} catch {
-		throw new Error("The saved Filen login can't be read. The user needs to run `npm run login` again.")
+		throw new Error("The saved Filen login can't be read. The user needs to run `npx filen-mcp login` again.")
 	}
 }
 

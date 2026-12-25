@@ -251,7 +251,7 @@ test("real SDK: metadata encryption round-trips", async () => {
 test("session is saved without the password and unreadable as plain text", () => {
 	process.env.FILEN_SESSION_FILE = path.join(dir, "session")
 	try {
-		assert.throws(loadSession, /npm run login/)
+		assert.throws(loadSession, /filen-mcp login/)
 		saveSession({ email: "a@b.c", password: "hunter2", masterKeys: ["mk"], apiKey: "ak", authVersion: 2, userId: 5 })
 		const s = loadSession()
 		assert.equal(s.apiKey, "ak")
@@ -269,6 +269,6 @@ test("starts over stdio and explains a missing login", async () => {
 	assert.equal((await c.listTools()).tools.length, 16)
 	const r = await c.callTool({ name: "filen_list", arguments: {} })
 	assert.ok(r.isError)
-	assert.match(r.content[0].text, /npm run login/)
+	assert.match(r.content[0].text, /filen-mcp login/)
 	await c.close()
 })

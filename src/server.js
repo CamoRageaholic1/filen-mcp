@@ -50,7 +50,7 @@ export function createServer({
 					const run = (async () => handler(new Drive(getSdk(), localRoots), args, extra))()
 					return await (slow ? run : withTimeout(run, timeoutMs))
 				} catch (e) {
-					const hint = e?.code === "api_key_not_found" ? " The saved login has expired; the user needs to run `npm run login` again and restart the server." : ""
+					const hint = e?.code === "api_key_not_found" ? " The saved login has expired; the user needs to run `npx filen-mcp login` again and restart the server." : ""
 					return { isError: true, content: [{ type: "text", text: `${e?.message ?? e}${hint}` }] }
 				}
 			}

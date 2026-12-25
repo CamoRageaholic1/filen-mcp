@@ -6,11 +6,16 @@
   "scripts": {
     "test": "node --test",
     "start": "node src/index.js",
-    "login": "node src/login.js",
-    "device": "node src/devices.js"
+    "login": "node src/index.js login",
+    "device": "node src/index.js device"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "filen",
+    "cloud-storage"
+  ],
+  "author": "CamoRageaholic1",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "dependencies": {
@@ -24,5 +29,18 @@
   "engines": {
     "node": ">=20.12"
   },
-  "private": true
+  "bin": {
+    "filen-mcp": "src/index.js"
+  },
+  "homepage": "https://github.com/CamoRageaholic1/filen-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CamoRageaholic1/filen-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CamoRageaholic1/filen-mcp/issues"
+  },
+  "files": [
+    "src"
+  ]
 }

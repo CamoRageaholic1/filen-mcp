@@ -2,7 +2,6 @@
 import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
-import { pathToFileURL } from "node:url"
 import { sessionPath } from "./session.js"
 
 export const devicesPath = () => process.env.FILEN_DEVICES_FILE || path.join(path.dirname(sessionPath()), "devices.json")
@@ -59,13 +58,13 @@ function main([command, name, ...flags]) {
 	} else if (command === "list") {
 		for (const d of listDevices()) console.log(`${d.name}\t${d.readOnly ? "read-only" : "full"}\t${d.created}`)
 	} else {
-		throw new Error("Usage: devices.js add <name> [--read-only] | remove <name> | list")
+		throw new Error("Usage: device add <name> [--read-only] | remove <name> | list")
 	}
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
+export function runDevices(args) {
 	try {
-		main(process.argv.slice(2))
+		main(args)
 	} catch (e) {
 		console.error(e.message)
 		process.exitCode = 1
