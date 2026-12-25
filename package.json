@@ -1,13 +1,14 @@
 {
   "name": "filen-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP server for Filen encrypted cloud storage",
   "main": "src/index.js",
   "scripts": {
     "test": "node --test",
     "start": "node src/index.js",
     "login": "node src/index.js login",
-    "device": "node src/index.js device"
+    "device": "node src/index.js device",
+    "prepare": "node scripts/use-rsa-shim.js"
   },
   "keywords": [
     "mcp",

@@ -22,10 +22,10 @@ id filen-mcp &>/dev/null || useradd --system --home-dir /var/lib/filen-mcp --she
 install -d -m 0700 -o filen-mcp -g filen-mcp /var/lib/filen-mcp
 install -d -m 0750 -o root -g filen-mcp /etc/filen-mcp
 install -d /opt/filen-mcp
-rm -rf /opt/filen-mcp/src
-cp -r "$src/src" "$src/package.json" "$src/package-lock.json" "$src/LICENSE" /opt/filen-mcp/
+rm -rf /opt/filen-mcp/src /opt/filen-mcp/rsa-shim /opt/filen-mcp/scripts
+cp -r "$src/src" "$src/rsa-shim" "$src/scripts" "$src/package.json" "$src/package-lock.json" "$src/LICENSE" /opt/filen-mcp/
 chmod -R u=rwX,go=rX /opt/filen-mcp
-(cd /opt/filen-mcp && npm ci --omit=dev --ignore-scripts --no-audit --no-fund)
+(cd /opt/filen-mcp && npm ci --omit=dev --ignore-scripts --no-audit --no-fund && node scripts/use-rsa-shim.js)
 
 # Kept on updates, because every machine trusts this exact certificate.
 if [[ ! -e /etc/filen-mcp/cert.pem ]]; then
