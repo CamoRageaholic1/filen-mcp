@@ -1,6 +1,6 @@
 {
   "name": "filen-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for Filen encrypted cloud storage",
   "main": "src/index.js",
   "scripts": {
@@ -42,5 +42,8 @@
   },
   "files": [
     "src"
+  ],
+  "bundleDependencies": [
+    "@filen/sdk"
   ]
 }

@@ -1,8 +1,11 @@
+import { createRequire } from "node:module"
 import os from "node:os"
 import path from "node:path"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { z } from "zod"
 import { Drive } from "./drive.js"
+
+const { version } = createRequire(import.meta.url)("../package.json")
 
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"]
 const MAX_IMAGE = 3_500_000
@@ -32,7 +35,7 @@ export function createServer({
 	timeoutMs = 120_000
 }) {
 	const server = new McpServer(
-		{ name: "filen", version: "0.1.0" },
+		{ name: "filen", version },
 		{
 			instructions:
 				"Access to the user's Filen end-to-end encrypted cloud drive. Paths are absolute from the drive root, like /Documents/notes.txt. " +
